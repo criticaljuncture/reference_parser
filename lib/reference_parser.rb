@@ -247,9 +247,12 @@ class ReferenceParser
               original_citation_text = citation.values_at(:prefix, :text, :suffix).compact.join
               skip = false
               effective_parser = determine_effective_parser(replacement.parser, citation) do |effective_parser|
-                replacement_options.merge!(build_options(effective_parser, @options, {}))
-                skip = (effective_parser.clean_up_named_captures(citation, options: replacement_options) == :skip)
+                effective_options = build_options(effective_parser, @options, {})
+                replacement_options.merge!(effective_options)
+                skip = (effective_parser.clean_up_named_captures(citation, options: replacement_options) == :skip) ||
+                  effective_parser.ignore?([citation], options: effective_options)
               end
+              skip ||= effective_parser&.suppressed?(citation, options: build_options(effective_parser, @options, {}))
               if skip
                 result ||= "".html_safe
                 result << original_citation_text.html_safe

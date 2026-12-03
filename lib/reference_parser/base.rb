@@ -60,6 +60,17 @@ class ReferenceParser::Base
     options[:ignore].call(citations) if options[:ignore]&.respond_to?(:call)
   end
 
+  def suppressed?(citation, options: {})
+    return false unless citation.is_a?(Hash) && (suppressions = options[:suppress]).present?
+
+    hierarchy = citation[:hierarchy] || {}
+    suppressions.any? do |suppression|
+      suppression.all? do |key, value|
+        (hierarchy.key?(key) ? hierarchy[key] : citation[key]).to_s == value.to_s
+      end
+    end
+  end
+
   private
 
   def unlikely_link_start?(text)

@@ -49,6 +49,17 @@ RSpec.describe ReferenceParser do
         ).hyperlink(text, options: {cfr: {compare: {from: "2020-01-01", to: "2021-01-01"}}})
       ).to eql('please see <a href="https://www.ecfr.gov/compare/2020-01-01/to/2021-01-01/title-1/part-2" class="cfr external">1 CFR Part 2</a>.')
     end
+
+    it "optional suppression of links" do
+      text = "lorem 12 U.S.C. 3, 4."
+      expect(
+        described_class.new(
+          options: {
+            usc: {suppress: [{title: 12, section: 3}]}
+          }
+        ).hyperlink(text, default: {class: nil, target: nil})
+      ).to eql('lorem 12 U.S.C. 3, <a href="https://www.govinfo.gov/link/uscode/12/4">4</a>.')
+    end
   end
 
   it "does not break if there is nothing to do" do
