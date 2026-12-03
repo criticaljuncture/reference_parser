@@ -1,7 +1,7 @@
 version: 2.1
 
 orbs:
-  cj: criticaljuncture/cj-orb@0.1
+  cj: criticaljuncture/cj-orb@2
 
 workflows:
   build_and_notify:
