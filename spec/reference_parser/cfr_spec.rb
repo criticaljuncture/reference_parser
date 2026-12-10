@@ -58,6 +58,12 @@ CFR_SCENARIOS = [
 
   ],
 
+  "§§ ranges", [
+    {ex: "(in accordance with §§ 200.331-333)", text: "§§ 200.331-333",
+     citation: {title: "2", section: "200.331", section_end: "200.333"}, context: {title: "2", section: "200.425"},
+     expected_url: "/current/title-2/section-200.331"}
+  ],
+
   "26 CFR 1.761-1", [ # /current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFRe603023ccb74ecf/section-1.761-1
     {ex: "paragraph (a)(1)(ii) of § 1.731-1", citation: {title: "26", section: "1.731-1", paragraph: "(a)(1)(ii)"}, context: {title: "26", section: "1.761-1"},
      expected_url: "/current/title-26/section-1.731-1#p-1.731-1(a)(1)(ii)"},

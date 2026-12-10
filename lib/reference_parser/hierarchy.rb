@@ -210,6 +210,7 @@ class ReferenceParser::Hierarchy
     if @data[:section].present?
       if @options[:source].nil? || @options[:source] == :cfr
         @data[:section] = @data[:section].sub(ReferenceParser::Cfr::SECTION_TRAILING_MODIFIER, "").strip
+        expand_abbreviated_section_range! if captures[:section_label]&.include?("§§")
       end
       @data[:section] = @data[:section].gsub(/<\/?em>/, "")
       @data[:section] = source_handler.normalize_section_id(@data[:section]) if source_handler
@@ -521,5 +522,18 @@ class ReferenceParser::Hierarchy
         slide_left(:part_end, :section_end)
       end
     end
+  end
+
+  private
+
+  def expand_abbreviated_section_range!
+    match = @data[:section].match(/\A(\d+)\.(\d+)-(\d+)\z/)
+    return unless match
+
+    part, first, last = match.captures
+    return unless first.to_i < last.to_i && ReferenceParser::Guesses.numbers_similarish?([first, last])
+
+    @data[:section] = "#{part}.#{first}"
+    @data[:section_end] = "#{part}.#{last}"
   end
 end
